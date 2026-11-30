@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Family Listener</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Listener">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+  :root {
+    --bg: #f2f2f7;
+    --card: #ffffff;
+    --text: #000000;
+    --secondary: rgba(60, 60, 67, 0.62);
+    --separator: rgba(60, 60, 67, 0.2);
+    --accent: #007aff;
+    --accent-soft: rgba(0, 122, 255, 0.14);
+    --red: #ff3b30;
+    --grey-dot: #8e8e93;
+    --field: rgba(118, 118, 128, 0.12);
+    --banner: #fff4d6;
+    --banner-text: #5c4500;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000;
+      --card: #1c1c1e;
+      --text: #ffffff;
+      --secondary: rgba(235, 235, 245, 0.62);
+      --separator: rgba(84, 84, 88, 0.6);
+      --accent: #0a84ff;
+      --accent-soft: rgba(10, 132, 255, 0.22);
+      --red: #ff453a;
+      --grey-dot: #8e8e93;
+      --field: rgba(118, 118, 128, 0.24);
+      --banner: #3a2f0b;
+      --banner-text: #ffe08a;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+  button { font: inherit; color: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .nav {
+    position: sticky; top: 0; z-index: 5;
+    display: grid; grid-template-columns: 44px 1fr 44px; align-items: center;
+    padding: calc(env(safe-area-inset-top) + 6px) calc(env(safe-area-inset-right) + 10px) 6px calc(env(safe-area-inset-left) + 10px);
+    background: var(--bg);
+  }
+  .nav h1 { margin: 0; font-size: 17px; font-weight: 600; text-align: center; }
+  .icon-btn {
+    width: 44px; height: 44px; border: 0; background: none; border-radius: 10px;
+    display: grid; place-items: center; color: var(--accent); cursor: pointer;
+  }
+  .icon-btn.danger { color: var(--red); }
+  .icon-btn:disabled { opacity: 0.3; cursor: default; }
+  .icon-btn svg { width: 22px; height: 22px; }
+
+  main {
+    max-width: 640px; margin: 0 auto;
+    padding: 8px calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 32px) calc(env(safe-area-inset-left) + 16px);
+  }
+
+  .status { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0 16px; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--grey-dot); opacity: 0.4; }
+  .dot.on { background: var(--red); opacity: 1; animation: pulse 1.6s ease-in-out infinite; }
+  .dot.paused { background: #ff9f0a; opacity: 1; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+  @media (prefers-reduced-motion: reduce) { .dot.on { animation: none; } }
+  .status-text { font-weight: 600; }
+  .spinner {
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 2.5px solid var(--separator); border-top-color: var(--secondary);
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .btn {
+    min-height: 50px; padding: 10px 8px; border: 0; border-radius: 12px; white-space: nowrap;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    font-weight: 600; font-size: 16px; cursor: pointer;
+  }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.primary.stop { background: var(--red); }
+  .btn.secondary { background: var(--accent-soft); color: var(--accent); }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  @media (max-width: 374px) { .btn { font-size: 15px; } .btn.secondary svg { display: none; } }
+
+  .banner {
+    margin: 14px 0 0; padding: 12px 14px; border-radius: 12px;
+    background: var(--banner); color: var(--banner-text);
+    display: flex; align-items: center; gap: 12px; font-size: 15px;
+  }
+  .banner span { flex: 1; }
+  .banner button {
+    flex: none; border: 0; border-radius: 9px; padding: 8px 14px;
+    background: var(--accent); color: #fff; font-weight: 600; font-size: 15px; cursor: pointer;
+  }
+  .notice, .error { margin: 12px 4px 0; font-size: 13px; text-align: center; }
+  .notice { color: var(--secondary); }
+  .error { color: var(--red); overflow-wrap: anywhere; }
+
+  h2 {
+    margin: 26px 16px 7px; font-size: 13px; font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.02em; color: var(--secondary);
+  }
+  .card { background: var(--card); border-radius: 12px; overflow: hidden; }
+  .row { padding: 11px 16px; }
+  .row + .row { border-top: 0.5px solid var(--separator); }
+  .row .time, .row .lang { font-size: 12px; color: var(--secondary); }
+  .row .body { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .row .body.small { font-size: 16px; }
+  .row .time { margin-bottom: 5px; }
+  .row .lang { margin-top: 2px; }
+  .row.empty { color: var(--secondary); font-size: 16px; }
+  [dir="auto"] { unicode-bidi: plaintext; text-align: start; }
+
+  /* Sheets */
+  .overlay {
+    position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, 0.4);
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .sheet {
+    width: 100%; max-width: 640px; max-height: 100%;
+    background: var(--bg); border-radius: 14px 14px 0 0;
+    display: flex; flex-direction: column;
+  }
+  .sheet.full { height: 100%; border-radius: 0; }
+  .sheet-nav {
+    display: grid; grid-template-columns: 70px 1fr 70px; align-items: center;
+    padding: calc(env(safe-area-inset-top) + 10px) 12px 10px;
+    border-bottom: 0.5px solid var(--separator);
+  }
+  .sheet-nav h3 { margin: 0; font-size: 17px; font-weight: 600; text-align: center; }
+  .text-btn { border: 0; background: none; color: var(--accent); font-weight: 600; padding: 8px; cursor: pointer; justify-self: end; }
+  .sheet-body {
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    padding: 0 calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 28px) calc(env(safe-area-inset-left) + 16px);
+  }
+  .form-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 9px 16px; min-height: 46px;
+  }
+  .form-row + .form-row, .form-row + .caption, .caption + .form-row { border-top: 0.5px solid var(--separator); }
+  .caption { padding: 9px 16px; font-size: 13px; color: var(--secondary); }
+  .form-row input[type="text"], .form-row input[type="password"], .form-row input[type="url"] {
+    width: 100%; border: 0; background: none; color: var(--text); font: inherit; font-size: 16px; padding: 4px 0;
+  }
+  .form-row input::placeholder { color: var(--secondary); opacity: 0.7; }
+  select {
+    font: inherit; font-size: 16px; color: var(--accent); background: none; border: 0;
+    text-align: right; max-width: 60%; padding: 4px 0;
+  }
+  .segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px; width: 100%; background: var(--field); border-radius: 9px; }
+  .segmented button { border: 0; background: none; border-radius: 7px; padding: 7px 4px; font-size: 14px; cursor: pointer; }
+  .segmented button[aria-pressed="true"] { background: var(--card); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14); }
+  .stepper { display: flex; flex: none; background: var(--field); border-radius: 9px; overflow: hidden; }
+  .stepper button { width: 46px; height: 34px; border: 0; background: none; font-size: 22px; line-height: 1; cursor: pointer; }
+  .stepper button + button { border-left: 0.5px solid var(--separator); }
+  .stepper button:disabled { opacity: 0.3; }
+  .switch { position: relative; flex: none; width: 51px; height: 31px; }
+  .switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .switch .track { position: absolute; inset: 0; border-radius: 16px; background: var(--field); transition: background 0.2s; pointer-events: none; }
+  .switch .track::after {
+    content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%;
+    background: #fff; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25); transition: transform 0.2s;
+  }
+  .switch input:checked + .track { background: #34c759; }
+  .switch input:checked + .track::after { transform: translateX(20px); }
+  .switch input:focus-visible + .track { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .value { color: var(--secondary); }
+  .gap { height: 26px; }
+
+  .action-sheet { padding: 8px calc(env(safe-area-inset-right) + 8px) calc(env(safe-area-inset-bottom) + 8px) calc(env(safe-area-inset-left) + 8px); width: 100%; max-width: 640px; }
+  .action-group { background: var(--card); border-radius: 14px; overflow: hidden; }
+  .action-group p { margin: 0; padding: 14px 16px; font-size: 13px; color: var(--secondary); text-align: center; }
+  .action-group button, .action-cancel {
+    display: block; width: 100%; border: 0; background: none; padding: 16px; font-size: 19px; cursor: pointer;
+  }
+  .action-group button { border-top: 0.5px solid var(--separator); color: var(--red); }
+  .action-cancel { margin-top: 8px; background: var(--card); border-radius: 14px; color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <button id="btnClear" class="icon-btn danger" type="button" aria-label="Clear all summaries and transcript" disabled>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>
+  </button>
+  <h1>Family Listener</h1>
+  <button id="btnSettings" class="icon-btn" type="button" aria-label="Settings">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+  </button>
+</header>
+
+<main>
+  <section class="status" aria-live="polite">
+    <div id="dot" class="dot"></div>
+    <div id="statusText" class="status-text">Idle</div>
+    <div id="spinner" class="spinner" hidden></div>
+  </section>
+
+  <section class="controls">
+    <button id="btnToggle" class="btn primary" type="button"></button>
+    <button id="btnSummarise" class="btn secondary" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 10.5h6M9 13.5h4"/></svg>
+      <span>Summarise now</span>
+    </button>
+  </section>
+
+  <div id="resumeBar" class="banner" hidden>
+    <span>Listening was interrupted. The microphone only works while this page is open and on screen.</span>
+    <button id="btnResume" type="button">Resume</button>
+  </div>
+  <p id="notice" class="notice" hidden></p>
+  <p id="error" class="error" role="alert" hidden></p>
+
+  <section id="transcriptSection" hidden>
+    <h2>Live transcript</h2>
+    <div id="transcriptList" class="card"></div>
+  </section>
+
+  <section>
+    <h2>Summaries</h2>
+    <div id="summaryList" class="card"></div>
+  </section>
+</main>
+
+<!-- Settings -->
+<div id="settingsOverlay" class="overlay" hidden>
+  <div class="sheet full" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="sheet-nav">
+      <span></span>
+      <h3 id="settingsTitle">Settings</h3>
+      <button id="btnSettingsDone" class="text-btn" type="button">Done</button>
+    </div>
+    <div class="sheet-body">
+      <h2>Transcription engine</h2>
+      <div class="card">
+        <div class="form-row">
+          <div class="segmented" role="group" aria-label="Engine">
+            <button type="button" data-provider="azure">Azure (better Azeri)</button>
+            <button type="button" data-provider="openai">OpenAI Whisper</button>
+          </div>
+        </div>
+        <div id="providerCaption" class="caption"></div>
+      </div>
+
+      <div id="azureSection">
+        <h2>Azure Speech</h2>
+        <div class="card">
+          <div class="form-row"><input id="azureKey" type="password" placeholder="Azure key" aria-label="Azure key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+          <div class="form-row"><input id="azureEndpoint" type="url" inputmode="url" placeholder="https://<name>.cognitiveservices.azure.com" aria-label="Azure endpoint" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+          <div class="caption">Copy the key and endpoint from your Azure Speech resource's Keys and Endpoint page.</div>
+        </div>
+      </div>
+
+      <h2>OpenAI API key</h2>
+      <div class="card">
+        <div class="form-row"><input id="apiKey" type="password" placeholder="sk-…" aria-label="OpenAI API key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+        <div id="apiKeyCaption" class="caption"></div>
+      </div>
+
+      <h2>Summaries</h2>
+      <div class="card">
+        <div class="form-row">
+          <span id="intervalLabel"></span>
+          <div class="stepper">
+            <button id="intervalMinus" type="button" aria-label="Shorter summary interval">−</button>
+            <button id="intervalPlus" type="button" aria-label="Longer summary interval">+</button>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="summaryStyle">Style</label>
+          <select id="summaryStyle">
+            <option value="detailed">Detailed retelling</option>
+            <option value="concise">Short summary</option>
+          </select>
+        </div>
+        <div id="styleCaption" class="caption"></div>
+        <div class="form-row">
+          <label for="summaryModel">Summary quality</label>
+          <select id="summaryModel">
+            <option value="gpt-4o-mini">gpt-4o-mini (cheaper)</option>
+            <option value="gpt-4o">gpt-4o (better)</option>
+          </select>
+        </div>
+      </div>
+
+      <h2>Listening</h2>
+      <div class="card">
+        <div class="form-row">
+          <span id="chunkLabel"></span>
+          <div class="stepper">
+            <button id="chunkMinus" type="button" aria-label="Shorter audio chunks">−</button>
+            <button id="chunkPlus" type="button" aria-label="Longer audio chunks">+</button>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="languageHint">Language</label>
+          <select id="languageHint">
+            <option value="auto">Auto detect</option>
+            <option value="az">Azerbaijani</option>
+            <option value="fa">Persian / Farsi</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="showTranscript">Show live transcript</label>
+          <span class="switch"><input id="showTranscript" type="checkbox"><span class="track"></span></span>
+        </div>
+      </div>
+
+      <div class="gap"></div>
+      <div class="card">
+        <div class="caption">Keep this page open and on screen to keep listening. A web page cannot use the microphone in the background or with the screen locked, so the screen is kept on while listening. Summaries and transcript are kept only until you close or reload the page.</div>
+      </div>
+
+      <div class="gap"></div>
+      <div class="card">
+        <div class="form-row"><span>Version</span><span id="versionLabel" class="value"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Clear confirmation -->
+<div id="clearOverlay" class="overlay" hidden>
+  <div class="action-sheet" role="dialog" aria-modal="true" aria-labelledby="clearTitle">
+    <div class="action-group">
+      <p id="clearTitle">Clear all summaries and transcript?</p>
+      <button id="btnClearConfirm" type="button">Clear everything</button>
+    </div>
+    <button id="btnClearCancel" class="action-cancel" type="button">Cancel</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const APP_VERSION = 'web 1.0';
+  const APP_BUILD = '2026-11-30';
+
+  const $ = (id) => document.getElementById(id);
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  // ------------------------------------------------------------------
+  // Settings (kept in this browser's local storage, on this device only)
+  // ------------------------------------------------------------------
+  const STORE_KEY = 'familyListener.settings.v1';
+  const DEFAULTS = {
+    provider: 'azure',            // "azure" or "openai"
+    apiKey: '',                   // OpenAI key: summaries, and Whisper if chosen
+    azureKey: '',
+    azureEndpoint: '',
+    summaryIntervalMinutes: 3,
+    chunkSeconds: 25,
+    languageHint: 'auto',         // "auto", "az" or "fa"
+    showTranscript: false,
+    summaryModel: 'gpt-4o-mini',
+    summaryStyle: 'detailed'      // "detailed" or "concise"
+  };
+  let storageWorks = true;
+
+  function loadSettings() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) return Object.assign({}, DEFAULTS, JSON.parse(raw));
+    } catch (e) { storageWorks = false; }
+    return Object.assign({}, DEFAULTS);
+  }
+  function saveSettings() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(settings)); storageWorks = true; }
+    catch (e) { storageWorks = false; }
+  }
+  const settings = loadSettings();
+
+  // ------------------------------------------------------------------
+  // Network helpers
+  // ------------------------------------------------------------------
+  class HttpError extends Error {
+    constructor(prefix, status, body) {
+      super(prefix + ' (' + status + '): ' + body);
+      this.status = status;
+      this.body = body;
+    }
+  }
+
+  async function post(url, options, timeoutMs, what) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      return await fetch(url, Object.assign({ method: 'POST', signal: ctrl.signal, referrerPolicy: 'no-referrer' }, options));
+    } catch (e) {
+      if (e && e.name === 'AbortError') {
+        throw new Error(what + ' timed out. Check the internet connection.');
+      }
+      throw new Error(what + ' could not be reached. Either there is no internet connection, the address is wrong, or the service does not accept requests sent directly from a web page.');
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // Azure AI Speech fast transcription
+  //
+  // Fast transcription picks one dominant language per request. A chunk that
+  // mixes Azerbaijani and Farsi returns HTTP 422 "MultipleLanguagesIdentified".
+  // In that case the chunk is retried once per language and the result with
+  // the higher confidence is kept.
+  // ------------------------------------------------------------------
+  const AZURE_API_VERSION = '2025-10-15';
+
+  async function azureRequest(url, key, blob, locales) {
+    const form = new FormData();
+    form.append('audio', blob, 'segment.wav');
+    form.append('definition', JSON.stringify({ locales: locales }));
+    const res = await post(url, { headers: { 'Ocp-Apim-Subscription-Key': key }, body: form }, 60000, 'Azure transcription');
+    const body = await res.text();
+    if (!res.ok) throw new HttpError('Transcription failed', res.status, body);
+    let obj;
+    try { obj = JSON.parse(body); } catch (e) { throw new Error('Could not read the transcription response.'); }
+    const combined = Array.isArray(obj.combinedPhrases) ? obj.combinedPhrases : [];
+    const text = combined.map((p) => p && p.text).filter((t) => typeof t === 'string').join(' ').trim();
+    const phrases = Array.isArray(obj.phrases) ? obj.phrases : [];
+    const language = phrases.length && typeof phrases[0].locale === 'string' ? phrases[0].locale : null;
+    const confidences = phrases.map((p) => p.confidence).filter((c) => typeof c === 'number');
+    const confidence = confidences.length ? confidences.reduce((a, b) => a + b, 0) / confidences.length : 0;
+    return { text: text, language: language, confidence: confidence };
+  }
+
+  async function azureTranscribe(blob, key, endpoint, languageHint) {
+    if (!key) throw new Error('No API key set. Add your Azure key in Settings.');
+    const base = String(endpoint || '').trim().replace(/^\/+|\/+$/g, '');
+    if (!/^https:\/\/[^/\s]+/i.test(base)) {
+      throw new Error('Azure endpoint is missing or invalid. Set it in Settings.');
+    }
+    const url = base + '/speechtotext/transcriptions:transcribe?api-version=' + AZURE_API_VERSION;
+    const primary = languageHint === 'az' ? ['az-AZ'] : languageHint === 'fa' ? ['fa-IR'] : ['az-AZ', 'fa-IR'];
+    try {
+      const r = await azureRequest(url, key, blob, primary);
+      return { text: r.text, language: r.language };
+    } catch (e) {
+      if (!(e instanceof HttpError && e.status === 422 && e.body.indexOf('MultipleLanguages') !== -1)) throw e;
+      const settled = await Promise.allSettled([
+        azureRequest(url, key, blob, ['az-AZ']),
+        azureRequest(url, key, blob, ['fa-IR'])
+      ]);
+      const candidates = settled.filter((s) => s.status === 'fulfilled' && s.value.text).map((s) => s.value);
+      if (!candidates.length) return { text: '', language: null };   // skip this chunk quietly
+      const best = candidates.reduce((a, b) => (b.confidence > a.confidence ? b : a));
+      return { text: best.text, language: best.language };
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // OpenAI Whisper
+  // ------------------------------------------------------------------
+  async function whisperTranscribe(blob, apiKey, languageHint) {
+    if (!apiKey) throw new Error('No API key set. Add your OpenAI key in Settings.');
+    const form = new FormData();
+    form.append('file', blob, 'segment.wav');
+    form.append('model', 'whisper-1');
+    form.append('response_format', 'verbose_json');
+    if (languageHint !== 'auto') form.append('language', languageHint);   // ISO-639-1: "az" or "fa"
+    const res = await post('https://api.openai.com/v1/audio/transcriptions',
+      { headers: { Authorization: 'Bearer ' + apiKey }, body: form }, 60000, 'OpenAI transcription');
+    const body = await res.text();
+    if (!res.ok) throw new HttpError('Transcription failed', res.status, body);
+    let obj;
+    try { obj = JSON.parse(body); } catch (e) { obj = null; }
+    if (!obj || typeof obj.text !== 'string') throw new Error('Could not read the transcription response.');
+    return { text: obj.text.trim(), language: typeof obj.language === 'string' ? obj.language : null };
+  }
+
+  // ------------------------------------------------------------------
+  // Translate + summarise (OpenAI chat completions)
+  // ------------------------------------------------------------------
+  const DETAILED_PROMPT =
+    "You help someone follow their family's conversations. They do not speak " +
+    "Azerbaijani or Persian (Farsi) and want to feel included, as if a bilingual " +
+    "relative were quietly translating for them. The speakers use South (Iranian) " +
+    "Azerbaijani from the Tabriz region, which is heavily influenced by Persian and " +
+    "constantly code-switches between Azerbaijani and Farsi, often within a single " +
+    "sentence, with many Persian loanwords. You are given a rough machine transcript " +
+    "that mixes the two languages and contains recognition errors; use your " +
+    "knowledge of both languages and of this variety to read through the errors and " +
+    "infer the intended meaning. Retell in natural English what the family is " +
+    "talking about, following " +
+    "the flow of the conversation. Keep concrete details: the specific topics and " +
+    "opinions people raise, questions they ask each other, any stories, jokes, plans " +
+    "or disagreements, and how the mood feels (relaxed, heated, affectionate, " +
+    "joking). Where you can tell speakers apart, say who seems to be saying what. " +
+    "Write a few short, readable paragraphs, enough to genuinely follow along, not a " +
+    "terse summary. Do not invent content. If part of the transcript is too garbled " +
+    "to interpret, say so briefly and move on.";
+
+  const CONCISE_PROMPT =
+    "You translate and summarise family conversations for someone who does not " +
+    "speak Azerbaijani or Persian (Farsi). The speakers use South (Iranian) " +
+    "Azerbaijani from the Tabriz region, heavily influenced by Persian and " +
+    "constantly code-switching between Azerbaijani and Farsi, with many Persian " +
+    "loanwords. You are given a rough machine transcript that mixes the two " +
+    "languages and contains recognition errors; use your knowledge of both " +
+    "languages and of this variety to read through the errors. Produce a " +
+    "concise English summary of what is being discussed: the main topics, who appears " +
+    "to be saying what, and any plans, decisions, questions or notable emotional tone. " +
+    "Keep it short and skimmable. If part of the transcript is too garbled to " +
+    "interpret, say so briefly rather than inventing content.";
+
+  async function summarise(transcript, apiKey, model, style) {
+    if (!apiKey) throw new Error('No API key set. Add your OpenAI key in Settings.');
+    const trimmed = transcript.trim();
+    if (!trimmed) return 'Nothing was captured to summarise yet.';
+    const payload = {
+      model: model,
+      temperature: 0.3,
+      messages: [
+        { role: 'system', content: style === 'concise' ? CONCISE_PROMPT : DETAILED_PROMPT },
+        { role: 'user', content: 'Transcript:\n\n' + trimmed }
+      ]
+    };
+    const res = await post('https://api.openai.com/v1/chat/completions', {
+      headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }, 90000, 'OpenAI summary');
+    const body = await res.text();
+    if (!res.ok) throw new HttpError('Summary failed', res.status, body);
+    let content = null;
+    try { content = JSON.parse(body).choices[0].message.content; } catch (e) { content = null; }
+    if (typeof content !== 'string') throw new Error('Could not read the summary response.');
+    return content.trim();
+  }
+
+  // ------------------------------------------------------------------
+  // Audio: WAV segments from the microphone
+  // ------------------------------------------------------------------
+  const TARGET_RATE = 16000;        // speech services work at 16 kHz; keeps uploads small
+  const SILENCE_PEAK = 0.0005;      // below this a segment is digital silence (muted microphone)
+
+  function downsample(input, inRate, outRate) {
+    const ratio = inRate / outRate;
+    const outLen = Math.floor(input.length / ratio);
+    const out = new Float32Array(outLen);
+    for (let i = 0; i < outLen; i++) {
+      const start = Math.floor(i * ratio);
+      const end = Math.min(input.length, Math.max(start + 1, Math.floor((i + 1) * ratio)));
+      let sum = 0;
+      for (let j = start; j < end; j++) sum += input[j];
+      out[i] = sum / (end - start);
+    }
+    return out;
+  }
+
+  function wavBlob(samples, rate) {
+    const buffer = new ArrayBuffer(44 + samples.length * 2);
+    const view = new DataView(buffer);
+    const ascii = (offset, s) => { for (let i = 0; i < s.length; i++) view.setUint8(offset + i, s.charCodeAt(i)); };
+    ascii(0, 'RIFF');
+    view.setUint32(4, 36 + samples.length * 2, true);
+    ascii(8, 'WAVE');
+    ascii(12, 'fmt ');
+    view.setUint32(16, 16, true);          // PCM header size
+    view.setUint16(20, 1, true);           // PCM
+    view.setUint16(22, 1, true);           // mono
+    view.setUint32(24, rate, true);
+    view.setUint32(28, rate * 2, true);    // byte rate
+    view.setUint16(32, 2, true);           // block align
+    view.setUint16(34, 16, true);          // bits per sample
+    ascii(36, 'data');
+    view.setUint32(40, samples.length * 2, true);
+    let offset = 44;
+    for (let i = 0; i < samples.length; i++, offset += 2) {
+      const s = Math.max(-1, Math.min(1, samples[i]));
+      view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+    }
+    return new Blob([buffer], { type: 'audio/wav' });
+  }
+
+  /** Returns a WAV blob, or null when the segment holds no sound at all. */
+  function encodeSegment(chunks, frames, rate) {
+    const pcm = new Float32Array(frames);
+    let offset = 0;
+    for (const c of chunks) { pcm.set(c, offset); offset += c.length; }
+    let peak = 0;
+    for (let i = 0; i < pcm.length; i += 4) {
+      const a = pcm[i] < 0 ? -pcm[i] : pcm[i];
+      if (a > peak) peak = a;
+    }
+    if (peak < SILENCE_PEAK) return null;
+    if (rate > TARGET_RATE) return wavBlob(downsample(pcm, rate, TARGET_RATE), TARGET_RATE);
+    return wavBlob(pcm, Math.round(rate));
+  }
+
+  const WORKLET_SOURCE = [
+    "class FamilyListenerCapture extends AudioWorkletProcessor {",
+    "  constructor() { super(); this.buf = new Float32Array(4096); this.n = 0; }",
+    "  process(inputs) {",
+    "    const ch = inputs[0] && inputs[0][0];",
+    "    if (ch && ch.length) {",
+    "      let i = 0;",
+    "      while (i < ch.length) {",
+    "        const take = Math.min(ch.length - i, this.buf.length - this.n);",
+    "        this.buf.set(ch.subarray(i, i + take), this.n);",
+    "        this.n += take; i += take;",
+    "        if (this.n === this.buf.length) {",
+    "          this.port.postMessage(this.buf, [this.buf.buffer]);",
+    "          this.buf = new Float32Array(4096); this.n = 0;",
+    "        }",
+    "      }",
+    "    }",
+    "    return true;",
+    "  }",
+    "}",
+    "registerProcessor('family-listener-capture', FamilyListenerCapture);"
+  ].join('\n');
+
+  const MIC_CONSTRAINTS = {
+    audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 },
+    video: false
+  };
+
+  /**
+   * Continuously records the microphone and hands back short WAV segments as
+   * they fill up. Only works while the page is open and on screen.
+   */
+  const listener = {
+    running: false,
+    accepting: false,
+    ctx: null, stream: null, source: null, node: null, sink: null,
+    chunks: [], frames: 0, chunkSeconds: 25, lastFrameAt: 0,
+    onSegmentReady: null,     // (Blob) => void
+    onTrackChange: null,      // () => void
+
+    supported() {
+      return !!((window.AudioContext || window.webkitAudioContext) && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+    },
+
+    track() {
+      return this.stream ? this.stream.getAudioTracks()[0] || null : null;
+    },
+
+    healthy() {
+      const t = this.track();
+      return !!(this.ctx && this.ctx.state === 'running' && t && t.readyState === 'live' && !t.muted);
+    },
+
+    async start(chunkSeconds) {
+      if (this.running) return;
+      this.chunkSeconds = chunkSeconds;
+      this.chunks = []; this.frames = 0;
+      await this.open();
+      this.running = true;
+    },
+
+    // Must be entered from a tap: the AudioContext is created before the first await.
+    async open() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AC();
+      this.ctx = ctx;
+      try {
+        ctx.resume().catch(() => {});
+        this.stream = await navigator.mediaDevices.getUserMedia(MIC_CONSTRAINTS);
+        await this.build();
+      } catch (e) {
+        this.close();
+        throw e;
+      }
+    },
+
+    async build() {
+      const ctx = this.ctx;
+      this.source = ctx.createMediaStreamSource(this.stream);
+      let node = null;
+      if (ctx.audioWorklet && window.AudioWorkletNode) {
+        try {
+          const url = URL.createObjectURL(new Blob([WORKLET_SOURCE], { type: 'application/javascript' }));
+          try { await ctx.audioWorklet.addModule(url); } finally { URL.revokeObjectURL(url); }
+          node = new AudioWorkletNode(ctx, 'family-listener-capture', {
+            numberOfInputs: 1, numberOfOutputs: 1, channelCount: 1,
+            channelCountMode: 'explicit', channelInterpretation: 'speakers'
+          });
+          node.port.onmessage = (ev) => this.push(ev.data);
+        } catch (e) { node = null; }
+      }
+      if (!node) {
+        node = ctx.createScriptProcessor(4096, 1, 1);
+        node.onaudioprocess = (ev) => this.push(new Float32Array(ev.inputBuffer.getChannelData(0)));
+      }
+      this.node = node;
+      // The graph must end at the destination to be processed; a zero gain keeps it inaudible.
+      this.sink = ctx.createGain();
+      this.sink.gain.value = 0;
+      this.source.connect(node);
+      node.connect(this.sink);
+      this.sink.connect(ctx.destination);
+
+      const notify = () => { if (this.onTrackChange) this.onTrackChange(); };
+      const t = this.track();
+      if (t) { t.addEventListener('ended', notify); t.addEventListener('mute', notify); t.addEventListener('unmute', notify); }
+      ctx.addEventListener('statechange', notify);
+
+      if (ctx.state !== 'running') { try { await ctx.resume(); } catch (e) { /* handled by healthy() */ } }
+      this.accepting = true;
+      this.lastFrameAt = performance.now();
+    },
+
+    push(samples) {
+      if (!this.accepting || !samples || !samples.length) return;
+      this.lastFrameAt = performance.now();
+      this.chunks.push(samples);
+      this.frames += samples.length;
+      if (this.frames >= this.chunkSeconds * this.ctx.sampleRate) this.rotate();
+    },
+
+    /** Finish the current segment. Returns true when a segment was handed over. */
+    rotate() {
+      const chunks = this.chunks, frames = this.frames;
+      const rate = this.ctx ? this.ctx.sampleRate : 48000;
+      this.chunks = []; this.frames = 0;
+      if (frames < rate * 1.0) return false;      // skip tails shorter than about 1 s
+      const blob = encodeSegment(chunks, frames, rate);
+      if (!blob) return false;
+      if (this.onSegmentReady) this.onSegmentReady(blob);
+      return true;
+    },
+
+    /** Finish the current segment now, e.g. for "Summarise now". */
+    flush() {
+      return this.running ? this.rotate() : false;
+    },
+
+    close() {
+      this.accepting = false;
+      try { if (this.node) { if (this.node.port) this.node.port.onmessage = null; this.node.onaudioprocess = null; this.node.disconnect(); } } catch (e) {}
+      try { if (this.source) this.source.disconnect(); } catch (e) {}
+      try { if (this.sink) this.sink.disconnect(); } catch (e) {}
+      try { if (this.stream) this.stream.getTracks().forEach((t) => t.stop()); } catch (e) {}
+      try { if (this.ctx && this.ctx.state !== 'closed') this.ctx.close().catch(() => {}); } catch (e) {}
+      this.node = this.source = this.sink = this.stream = this.ctx = null;
+    },
+
+    /** Reopen the microphone after an interruption. Must be entered from a tap on iOS. */
+    async reopen() {
+      this.rotate();
+      this.close();
+      await this.open();
+    },
+
+    stop() {
+      if (!this.running) return;
+      this.running = false;
+      this.rotate();        // flush the tail
+      this.close();
+      this.chunks = []; this.frames = 0;
+    }
+  };
+
+  // ------------------------------------------------------------------
+  // App state: microphone -> transcription -> rolling transcript -> summary
+  // ------------------------------------------------------------------
+  const MAX_STORED_SEGMENTS = 200;
+  const MAX_TRANSCRIPT_CHARS_FOR_SUMMARY = 12000;
+
+  const state = {
+    isListening: false,
+    isStarting: false,
+    isSummarising: false,
+    manualPending: false,
+    needsResume: false,
+    status: 'Idle',
+    segments: [],       // { date, text, language }
+    summaries: [],      // { date, text }, newest first
+    errorMessage: null,
+    notice: null
+  };
+  let fullTranscript = '';
+  let transcriptLenAtLastSummary = 0;
+  let lastSummaryDate = Date.now();
+  let segmentQueue = Promise.resolve();   // segments are transcribed one at a time, in order
+  let listVersion = 0;
+  let noticeTimer = null;
+
+  function setNotice(text, ms) {
+    clearTimeout(noticeTimer);
+    state.notice = text;
+    if (text && ms) noticeTimer = setTimeout(() => { state.notice = null; render(); }, ms);
+    render();
+  }
+
+  function listeningStatus() {
+    if (state.isSummarising) return 'Summarising…';
+    if (state.needsResume) return 'Paused';
+    return 'Listening…';
+  }
+
+  // ----- Keep the screen on while listening -----
+  const wakeLockSupported = 'wakeLock' in navigator;
+  let wakeLock = null;
+
+  async function requestWakeLock() {
+    if (!wakeLockSupported || document.hidden) return;
+    if (wakeLock && !wakeLock.released) return;
+    try {
+      const lock = await navigator.wakeLock.request('screen');
+      if (!state.isListening && !state.isStarting) { lock.release().catch(() => {}); return; }
+      wakeLock = lock;
+      lock.addEventListener('release', () => { if (wakeLock === lock) wakeLock = null; render(); });
+    } catch (e) { wakeLock = null; }
+    render();
+  }
+  function releaseWakeLock() {
+    const lock = wakeLock;
+    wakeLock = null;
+    if (lock && !lock.released) lock.release().catch(() => {});
+  }
+
+  function micErrorMessage(e) {
+    const name = e && e.name;
+    if (name === 'NotAllowedError' || name === 'SecurityError') {
+      return 'Microphone permission denied. Allow the microphone for this website in the browser settings, then try again.';
+    }
+    if (name === 'NotFoundError' || name === 'OverconstrainedError') return 'No microphone was found on this device.';
+    if (name === 'NotReadableError' || name === 'AbortError') return 'The microphone is in use by another app. Close that app and try again.';
+    return 'Could not start audio: ' + (e && e.message ? e.message : String(e));
+  }
+
+  async function start() {
+    if (state.isListening || state.isStarting) return;
+    state.errorMessage = null;
+    if (settings.provider === 'azure' && (!settings.azureKey || !settings.azureEndpoint)) {
+      state.errorMessage = 'Add your Azure Speech key and endpoint in Settings first.';
+      return render();
+    }
+    if (!settings.apiKey) {
+      state.errorMessage = 'Add your OpenAI API key in Settings (used for the English summaries).';
+      return render();
+    }
+    if (!window.isSecureContext) {
+      state.errorMessage = 'The microphone only works on a secure (https://) address. Open this page through its https:// link.';
+      return render();
+    }
+    if (!listener.supported()) {
+      state.errorMessage = 'This browser cannot record audio from a web page. On an iPhone, open the page in Safari.';
+      return render();
+    }
+    state.isStarting = true;
+    render();
+    requestWakeLock();
+    try {
+      await listener.start(settings.chunkSeconds);
+      state.isListening = true;
+      state.needsResume = false;
+      state.status = 'Listening…';
+      lastSummaryDate = Date.now();
+    } catch (e) {
+      state.errorMessage = micErrorMessage(e);
+      releaseWakeLock();
+    }
+    state.isStarting = false;
+    render();
+    if (state.isListening) requestWakeLock();
+  }
+
+  function stop() {
+    if (!state.isListening) return;
+    listener.stop();
+    state.isListening = false;
+    state.needsResume = false;
+    state.status = 'Stopped';
+    releaseWakeLock();
+    setNotice(null);
+  }
+
+  function toggleListening() {
+    if (state.isListening) stop(); else start();
+  }
+
+  /** Wipe all summaries and transcript, e.g. before a new session. */
+  function clearAll() {
+    state.summaries = [];
+    state.segments = [];
+    fullTranscript = '';
+    transcriptLenAtLastSummary = 0;
+    lastSummaryDate = Date.now();
+    state.errorMessage = null;
+    listVersion++;
+    render();
+  }
+
+  function hasContent() {
+    return state.summaries.length > 0 || state.segments.length > 0;
+  }
+
+  async function handleSegment(blob) {
+    try {
+      const result = settings.provider === 'azure'
+        ? await azureTranscribe(blob, settings.azureKey, settings.azureEndpoint, settings.languageHint)
+        : await whisperTranscribe(blob, settings.apiKey, settings.languageHint);
+      state.errorMessage = null;   // recovered: clear any stale error
+      if (result.text) {
+        state.segments.push({ date: new Date(), text: result.text, language: result.language });
+        if (state.segments.length > MAX_STORED_SEGMENTS) {
+          state.segments.splice(0, state.segments.length - MAX_STORED_SEGMENTS);
+        }
+        fullTranscript += (fullTranscript ? '\n' : '') + result.text;
+        listVersion++;
+      }
+    } catch (e) {
+      state.errorMessage = e && e.message ? e.message : String(e);
+    }
+    render();
+
+    // Automatic summary when the interval has passed and new speech arrived.
+    // A pending "Summarise now" runs its own summary once the queue is empty.
+    if (state.manualPending) return;
+    const intervalMs = settings.summaryIntervalMinutes * 60000;
+    if (fullTranscript.length > transcriptLenAtLastSummary && Date.now() - lastSummaryDate >= intervalMs) {
+      await runSummary(true);
+    }
+  }
+
+  listener.onSegmentReady = (blob) => {
+    segmentQueue = segmentQueue.then(() => handleSegment(blob)).catch(() => {});
+  };
+
+  /** Triggered by the "Summarise now" button. */
+  async function summariseNow() {
+    if (state.isSummarising || state.manualPending) return;
+    state.errorMessage = null;
+    if (state.isListening) {
+      // Flush the in-progress audio so the latest seconds are included, then
+      // wait until everything recorded so far has been transcribed.
+      state.manualPending = true;
+      render();
+      listener.flush();
+      await Promise.race([segmentQueue, sleep(30000)]);
+      state.manualPending = false;
+    }
+    await runSummary(false);
+  }
+
+  /**
+   * Summarises the whole session transcript so far (recent window), so every
+   * summary is a complete picture with context.
+   */
+  async function runSummary(auto) {
+    if (state.isSummarising) return;
+    const source = fullTranscript.slice(-MAX_TRANSCRIPT_CHARS_FOR_SUMMARY).trim();
+    if (!source) {
+      if (!auto) state.errorMessage = 'Nothing captured yet. Give it a few seconds of speech and try again.';
+      return render();
+    }
+    state.isSummarising = true;
+    const previousStatus = state.status;
+    state.status = 'Summarising…';
+    render();
+    try {
+      const text = await summarise(source, settings.apiKey, settings.summaryModel, settings.summaryStyle);
+      state.summaries.unshift({ date: new Date(), text: text });
+      transcriptLenAtLastSummary = fullTranscript.length;
+      lastSummaryDate = Date.now();
+      state.errorMessage = null;   // recovered: clear any stale error
+      listVersion++;
+    } catch (e) {
+      state.errorMessage = e && e.message ? e.message : String(e);
+    }
+    state.isSummarising = false;
+    state.status = state.isListening ? listeningStatus() : (previousStatus === 'Idle' ? 'Idle' : 'Stopped');
+    render();
+  }
+
+  // ----- Interruptions: page hidden, screen locked, phone call, microphone taken -----
+  let recovering = false;
+
+  async function recover(fromTap) {
+    if (!state.isListening || recovering) return;
+    recovering = true;
+    try {
+      requestWakeLock();
+      if (fromTap) {
+        await listener.reopen();
+      } else if (listener.ctx && listener.ctx.state !== 'running' && listener.ctx.state !== 'closed') {
+        try { await listener.ctx.resume(); } catch (e) { /* needs a tap */ }
+      }
+      await sleep(400);
+      const stalled = performance.now() - listener.lastFrameAt > 6000;
+      state.needsResume = !listener.healthy() || stalled;
+      if (fromTap && state.needsResume) state.errorMessage = 'The microphone could not be reopened. Tap Stop, then Start listening.';
+    } catch (e) {
+      state.needsResume = true;
+      if (fromTap) state.errorMessage = micErrorMessage(e);
+    }
+    recovering = false;
+    if (state.isListening) state.status = listeningStatus();
+    render();
+  }
+
+  listener.onTrackChange = () => {
+    if (!state.isListening || document.hidden || recovering) return;
+    if (listener.healthy()) {
+      if (state.needsResume) { state.needsResume = false; state.status = listeningStatus(); render(); }
+    } else {
+      recover(false);
+    }
+  };
+
+  document.addEventListener('visibilitychange', () => {
+    if (!state.isListening) return;
+    if (document.hidden) {
+      listener.flush();     // hand over what was recorded before the page left the screen
+    } else {
+      setNotice('Listening was paused while this page was not on screen.', 8000);
+      recover(false);
+    }
+  });
+
+  // Watchdog: if no audio has arrived for a while, try to recover.
+  setInterval(() => {
+    if (!state.isListening || document.hidden || recovering || state.needsResume) return;
+    if (performance.now() - listener.lastFrameAt > 6000 || !listener.healthy()) recover(false);
+  }, 4000);
+
+  // ------------------------------------------------------------------
+  // UI
+  // ------------------------------------------------------------------
+  const ICON_MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
+  const ICON_STOP = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';
+
+  const timeFormat = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit' });
+  let renderedListVersion = -1;
+  let renderedShowTranscript = null;
+  let renderedToggle = null;
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function renderLists() {
+    if (renderedListVersion === listVersion && renderedShowTranscript === settings.showTranscript) return;
+    renderedListVersion = listVersion;
+    renderedShowTranscript = settings.showTranscript;
+
+    const showTranscript = settings.showTranscript && state.segments.length > 0;
+    $('transcriptSection').hidden = !showTranscript;
+    const tl = $('transcriptList');
+    tl.textContent = '';
+    if (showTranscript) {
+      for (let i = state.segments.length - 1; i >= 0; i--) {
+        const seg = state.segments[i];
+        const row = el('div', 'row');
+        const body = el('div', 'body small', seg.text);
+        body.dir = 'auto';
+        row.appendChild(body);
+        if (seg.language) row.appendChild(el('div', 'lang', seg.language));
+        tl.appendChild(row);
+      }
+    }
+
+    const sl = $('summaryList');
+    sl.textContent = '';
+    if (!state.summaries.length) {
+      sl.appendChild(el('div', 'row empty', 'No summaries yet. One appears here every few minutes while listening, or whenever you tap Summarise now.'));
+    }
+    for (const item of state.summaries) {
+      const row = el('div', 'row');
+      row.appendChild(el('div', 'time', timeFormat.format(item.date)));
+      row.appendChild(el('div', 'body', item.text));
+      sl.appendChild(row);
+    }
+  }
+
+  function render() {
+    const dot = $('dot');
+    dot.className = 'dot' + (state.isListening ? (state.needsResume ? ' paused' : ' on') : '');
+    $('statusText').textContent = state.isStarting ? 'Starting…' : state.status;
+    $('spinner').hidden = !(state.isSummarising || state.manualPending);
+
+    const toggle = $('btnToggle');
+    const toggleKind = state.isListening ? 'stop' : 'start';
+    if (renderedToggle !== toggleKind) {
+      renderedToggle = toggleKind;
+      toggle.innerHTML = (state.isListening ? ICON_STOP : ICON_MIC) + '<span>' + (state.isListening ? 'Stop' : 'Start listening') + '</span>';
+      toggle.className = 'btn primary' + (state.isListening ? ' stop' : '');
+    }
+    toggle.disabled = state.isStarting;
+    $('btnSummarise').disabled = state.isSummarising || state.manualPending;
+    $('btnClear').disabled = !hasContent();
+
+    $('resumeBar').hidden = !(state.isListening && state.needsResume);
+
+    let notice = state.notice;
+    if (!notice && state.isListening && !state.needsResume && !wakeLock) {
+      notice = 'This browser is not keeping the screen on. If the screen locks, listening stops. Set Auto-Lock to Never in the iPhone settings (Display & Brightness) while you use this.';
+    }
+    if (!notice && !storageWorks) {
+      notice = 'This browser is not saving the settings (private browsing?). You will need to enter the keys again next time.';
+    }
+    $('notice').hidden = !notice;
+    $('notice').textContent = notice || '';
+
+    $('error').hidden = !state.errorMessage;
+    $('error').textContent = state.errorMessage || '';
+
+    renderLists();
+  }
+
+  // ----- Settings sheet -----
+  function intervalLabel() {
+    const m = settings.summaryIntervalMinutes;
+    if (m < 1) return 'Every ' + Math.round(m * 60) + ' sec';
+    if (m % 1 === 0) return 'Every ' + m + ' min';
+    return 'Every ' + m.toFixed(1) + ' min';
+  }
+
+  function renderSettings() {
+    const azure = settings.provider === 'azure';
+    document.querySelectorAll('.segmented button').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.provider === settings.provider));
+    });
+    $('providerCaption').textContent = azure
+      ? 'Azure identifies Azeri vs Farsi per phrase and transcribes Azerbaijani more accurately.'
+      : 'Whisper is simpler and needs only the OpenAI key, but is weaker on Azeri.';
+    $('azureSection').hidden = !azure;
+    $('apiKeyCaption').textContent = (azure
+      ? 'Used for the English summaries.'
+      : 'Used for Whisper transcription and summaries.') + ' Stored only in this browser on this device.';
+    $('intervalLabel').textContent = intervalLabel();
+    $('intervalMinus').disabled = settings.summaryIntervalMinutes <= 0.5;
+    $('intervalPlus').disabled = settings.summaryIntervalMinutes >= 30;
+    $('styleCaption').textContent = settings.summaryStyle === 'detailed'
+      ? 'A flowing retelling so you can follow along, as if a relative were translating for you.'
+      : 'A short, skimmable summary of the main points.';
+    $('chunkLabel').textContent = 'Transcribe every ' + Math.round(settings.chunkSeconds) + 's';
+    $('chunkMinus').disabled = settings.chunkSeconds <= 10;
+    $('chunkPlus').disabled = settings.chunkSeconds >= 60;
+  }
+
+  function openSettings() {
+    $('azureKey').value = settings.azureKey;
+    $('azureEndpoint').value = settings.azureEndpoint;
+    $('apiKey').value = settings.apiKey;
+    $('summaryStyle').value = settings.summaryStyle;
+    $('summaryModel').value = settings.summaryModel;
+    $('languageHint').value = settings.languageHint;
+    $('showTranscript').checked = settings.showTranscript;
+    $('versionLabel').textContent = APP_VERSION + ' (' + APP_BUILD + ')';
+    renderSettings();
+    $('settingsOverlay').hidden = false;
+  }
+  function closeSettings() {
+    $('settingsOverlay').hidden = true;
+    render();
+  }
+  function change(key, value) {
+    settings[key] = value;
+    saveSettings();
+    renderSettings();
+  }
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+  function bind() {
+    $('btnToggle').addEventListener('click', toggleListening);
+    $('btnSummarise').addEventListener('click', summariseNow);
+    $('btnResume').addEventListener('click', () => recover(true));
+    $('btnSettings').addEventListener('click', openSettings);
+    $('btnSettingsDone').addEventListener('click', closeSettings);
+
+    $('btnClear').addEventListener('click', () => { $('clearOverlay').hidden = false; });
+    $('btnClearCancel').addEventListener('click', () => { $('clearOverlay').hidden = true; });
+    $('clearOverlay').addEventListener('click', (ev) => { if (ev.target === $('clearOverlay')) $('clearOverlay').hidden = true; });
+    $('btnClearConfirm').addEventListener('click', () => { $('clearOverlay').hidden = true; clearAll(); });
+
+    document.querySelectorAll('.segmented button').forEach((b) => {
+      b.addEventListener('click', () => change('provider', b.dataset.provider));
+    });
+    $('azureKey').addEventListener('input', (ev) => change('azureKey', ev.target.value.trim()));
+    $('azureEndpoint').addEventListener('input', (ev) => change('azureEndpoint', ev.target.value.trim()));
+    $('apiKey').addEventListener('input', (ev) => change('apiKey', ev.target.value.trim()));
+    $('summaryStyle').addEventListener('change', (ev) => change('summaryStyle', ev.target.value));
+    $('summaryModel').addEventListener('change', (ev) => change('summaryModel', ev.target.value));
+    $('languageHint').addEventListener('change', (ev) => change('languageHint', ev.target.value));
+    $('showTranscript').addEventListener('change', (ev) => change('showTranscript', ev.target.checked));
+    $('intervalMinus').addEventListener('click', () => change('summaryIntervalMinutes', clamp(Math.round((settings.summaryIntervalMinutes - 0.5) * 2) / 2, 0.5, 30)));
+    $('intervalPlus').addEventListener('click', () => change('summaryIntervalMinutes', clamp(Math.round((settings.summaryIntervalMinutes + 0.5) * 2) / 2, 0.5, 30)));
+    $('chunkMinus').addEventListener('click', () => change('chunkSeconds', clamp(Math.round((settings.chunkSeconds - 5) / 5) * 5, 10, 60)));
+    $('chunkPlus').addEventListener('click', () => change('chunkSeconds', clamp(Math.round((settings.chunkSeconds + 5) / 5) * 5, 10, 60)));
+
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key !== 'Escape') return;
+      if (!$('clearOverlay').hidden) $('clearOverlay').hidden = true;
+      else if (!$('settingsOverlay').hidden) closeSettings();
+    });
+  }
+
+  bind();
+  render();
+})();
+</script>
+</body>
+</html>
