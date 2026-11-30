@@ -301,8 +301,8 @@
         <div class="form-row">
           <label for="summaryModel">Summary quality</label>
           <select id="summaryModel">
-            <option value="gpt-4o-mini">gpt-4o-mini (cheaper)</option>
-            <option value="gpt-4o">gpt-4o (better)</option>
+            <option value="gpt-6.1-terra">gpt-6.1-terra (cheaper)</option>
+            <option value="gpt-6.2-sol">gpt-6.2-sol (better)</option>
           </select>
         </div>
       </div>
@@ -358,7 +358,7 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = 'web 1.0';
+  const APP_VERSION = 'web 1.1';
   const APP_BUILD = '2026-11-30';
 
   const $ = (id) => document.getElementById(id);
@@ -377,7 +377,7 @@
     chunkSeconds: 25,
     languageHint: 'auto',         // "auto", "az" or "fa"
     showTranscript: false,
-    summaryModel: 'gpt-4o-mini',
+    summaryModel: 'gpt-6.1-terra',
     summaryStyle: 'detailed'      // "detailed" or "concise"
   };
   let storageWorks = true;
@@ -394,6 +394,12 @@
     catch (e) { storageWorks = false; }
   }
   const settings = loadSettings();
+  // gpt-4o and gpt-4o-mini leave the OpenAI API on 14 January 2027; move any stored choice to the default.
+  const SUMMARY_MODELS = ['gpt-6.1-terra', 'gpt-6.2-sol'];
+  if (SUMMARY_MODELS.indexOf(settings.summaryModel) === -1) {
+    settings.summaryModel = DEFAULTS.summaryModel;
+    saveSettings();
+  }
 
   // ------------------------------------------------------------------
   // Network helpers
@@ -540,11 +546,18 @@
         { role: 'user', content: 'Transcript:\n\n' + trimmed }
       ]
     };
-    const res = await post('https://api.openai.com/v1/chat/completions', {
+    const send = () => post('https://api.openai.com/v1/chat/completions', {
       headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     }, 90000, 'OpenAI summary');
-    const body = await res.text();
+    let res = await send();
+    let body = await res.text();
+    if (res.status === 400 && /temperature/i.test(body)) {
+      // Some models only accept their default temperature: retry without the setting.
+      delete payload.temperature;
+      res = await send();
+      body = await res.text();
+    }
     if (!res.ok) throw new HttpError('Summary failed', res.status, body);
     let content = null;
     try { content = JSON.parse(body).choices[0].message.content; } catch (e) { content = null; }
