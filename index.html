@@ -93,6 +93,8 @@
   }
   @keyframes spin { to { transform: rotate(360deg); } }
 
+  .meter { width: 160px; height: 6px; border-radius: 3px; background: var(--field); overflow: hidden; }
+  .meter div { height: 100%; width: 0; border-radius: 3px; background: #34c759; transition: width 0.12s linear; }
   .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .btn {
     min-height: 50px; padding: 10px 8px; border: 0; border-radius: 12px; white-space: nowrap;
@@ -189,6 +191,9 @@
   .switch input:checked + .track::after { transform: translateX(20px); }
   .switch input:focus-visible + .track { outline: 2px solid var(--accent); outline-offset: 2px; }
   .value { color: var(--secondary); }
+  .caption + .caption { border-top: 0.5px solid var(--separator); }
+  .pill { flex: none; border: 0; border-radius: 9px; padding: 7px 12px; background: var(--accent-soft); color: var(--accent); font-size: 15px; font-weight: 600; cursor: pointer; }
+  .pill:disabled { opacity: 0.4; cursor: default; }
   .gap { height: 26px; }
 
   .action-sheet { padding: 8px calc(env(safe-area-inset-right) + 8px) calc(env(safe-area-inset-bottom) + 8px) calc(env(safe-area-inset-left) + 8px); width: 100%; max-width: 640px; }
@@ -217,6 +222,7 @@
   <section class="status" aria-live="polite">
     <div id="dot" class="dot"></div>
     <div id="statusText" class="status-text">Idle</div>
+    <div id="meter" class="meter" role="img" aria-label="Microphone level" hidden><div id="meterFill"></div></div>
     <div id="spinner" class="spinner" hidden></div>
   </section>
 
@@ -229,7 +235,7 @@
   </section>
 
   <div id="resumeBar" class="banner" hidden>
-    <span>Listening was interrupted. The microphone only works while this page is open and on screen.</span>
+    <span>The microphone is paused. It only works while this page is open and on screen.</span>
     <button id="btnResume" type="button">Resume</button>
   </div>
   <p id="notice" class="notice" hidden></p>
@@ -335,6 +341,13 @@
         <div class="caption">Keep this page open and on screen to keep listening. A web page cannot use the microphone in the background or with the screen locked, so the screen is kept on while listening. Summaries and transcript are kept only until you close or reload the page.</div>
       </div>
 
+      <h2>Diagnostics</h2>
+      <div class="card">
+        <div id="diagMic" class="caption"></div>
+        <div id="diagChunk" class="caption"></div>
+        <div class="form-row"><span>Hear what was sent</span><button id="btnPlayLast" class="pill" type="button" disabled>Play last chunk</button></div>
+      </div>
+
       <div class="gap"></div>
       <div class="card">
         <div class="form-row"><span>Version</span><span id="versionLabel" class="value"></span></div>
@@ -358,8 +371,8 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = 'web 1.1';
-  const APP_BUILD = '2026-11-30';
+  const APP_VERSION = 'web 1.2';
+  const APP_BUILD = '2026-12-01';
 
   const $ = (id) => document.getElementById(id);
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -610,19 +623,39 @@
     return new Blob([buffer], { type: 'audio/wav' });
   }
 
-  /** Returns a WAV blob, or null when the segment holds no sound at all. */
+  const TARGET_LEVEL = 0.7;         // quiet recordings are boosted up to this level before upload
+  const MAX_BOOST = 20;
+
+  /**
+   * Turns the collected audio into one segment: { seconds, sampleRate, level, boost, blob }.
+   * blob is a WAV file, or null when the segment holds no sound at all.
+   * Quiet audio (people talking at a distance) is boosted before it is reduced
+   * to 16 bits, otherwise most of the detail is lost.
+   */
   function encodeSegment(chunks, frames, rate) {
     const pcm = new Float32Array(frames);
     let offset = 0;
     for (const c of chunks) { pcm.set(c, offset); offset += c.length; }
-    let peak = 0;
-    for (let i = 0; i < pcm.length; i += 4) {
+    // Level = 99.9th percentile of the amplitude, so a single click does not count.
+    const step = Math.max(1, Math.floor(pcm.length / 20000));
+    const mags = new Float32Array(Math.ceil(pcm.length / step));
+    let n = 0, peak = 0;
+    for (let i = 0; i < pcm.length; i += step) {
       const a = pcm[i] < 0 ? -pcm[i] : pcm[i];
+      mags[n++] = a;
       if (a > peak) peak = a;
     }
-    if (peak < SILENCE_PEAK) return null;
-    if (rate > TARGET_RATE) return wavBlob(downsample(pcm, rate, TARGET_RATE), TARGET_RATE);
-    return wavBlob(pcm, Math.round(rate));
+    const sorted = mags.subarray(0, n).sort();
+    const level = n ? sorted[Math.min(n - 1, Math.floor(n * 0.999))] : 0;
+    const seg = { seconds: frames / rate, sampleRate: rate, level: level, boost: 1, blob: null };
+    if (peak < SILENCE_PEAK) return seg;
+    const boost = Math.max(1, Math.min(MAX_BOOST, TARGET_LEVEL / Math.max(level, 1e-6)));
+    if (boost > 1.05) {
+      for (let i = 0; i < pcm.length; i++) pcm[i] *= boost;
+      seg.boost = boost;
+    }
+    seg.blob = rate > TARGET_RATE ? wavBlob(downsample(pcm, rate, TARGET_RATE), TARGET_RATE) : wavBlob(pcm, Math.round(rate));
+    return seg;
   }
 
   const WORKLET_SOURCE = [
@@ -649,7 +682,9 @@
   ].join('\n');
 
   const MIC_CONSTRAINTS = {
-    audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 },
+    // No echo cancellation or noise suppression: those are tuned for one voice close to the phone
+    // and can remove people talking further away.
+    audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true, channelCount: 1 },
     video: false
   };
 
@@ -662,7 +697,9 @@
     accepting: false,
     ctx: null, stream: null, source: null, node: null, sink: null,
     chunks: [], frames: 0, chunkSeconds: 25, lastFrameAt: 0,
-    onSegmentReady: null,     // (Blob) => void
+    level: 0,                 // recent input peak, for the level bar
+    info: null,               // { sampleRate, path } of the running capture
+    onSegmentReady: null,     // (segment) => void, see encodeSegment
     onTrackChange: null,      // () => void
 
     supported() {
@@ -686,14 +723,15 @@
       this.running = true;
     },
 
-    // Must be entered from a tap: the AudioContext is created before the first await.
+    // Must be entered from a tap. The microphone is opened first and the
+    // AudioContext is created afterwards: on an iPhone, opening the microphone
+    // changes the audio hardware settings, and a context created before that
+    // moment can deliver distorted sound.
     async open() {
       const AC = window.AudioContext || window.webkitAudioContext;
-      const ctx = new AC();
-      this.ctx = ctx;
       try {
-        ctx.resume().catch(() => {});
         this.stream = await navigator.mediaDevices.getUserMedia(MIC_CONSTRAINTS);
+        this.ctx = new AC();
         await this.build();
       } catch (e) {
         this.close();
@@ -701,10 +739,18 @@
       }
     },
 
+    /** Call directly from a tap: lets a suspended AudioContext run again. */
+    async wake() {
+      if (this.ctx && this.ctx.state !== 'closed' && this.ctx.state !== 'running') {
+        try { await this.ctx.resume(); } catch (e) { /* handled by healthy() */ }
+      }
+    },
+
     async build() {
       const ctx = this.ctx;
       this.source = ctx.createMediaStreamSource(this.stream);
       let node = null;
+      let path = 'AudioWorklet';
       if (ctx.audioWorklet && window.AudioWorkletNode) {
         try {
           const url = URL.createObjectURL(new Blob([WORKLET_SOURCE], { type: 'application/javascript' }));
@@ -717,6 +763,7 @@
         } catch (e) { node = null; }
       }
       if (!node) {
+        path = 'ScriptProcessor';
         node = ctx.createScriptProcessor(4096, 1, 1);
         node.onaudioprocess = (ev) => this.push(new Float32Array(ev.inputBuffer.getChannelData(0)));
       }
@@ -736,11 +783,15 @@
       if (ctx.state !== 'running') { try { await ctx.resume(); } catch (e) { /* handled by healthy() */ } }
       this.accepting = true;
       this.lastFrameAt = performance.now();
+      this.info = { sampleRate: ctx.sampleRate, path: path };
     },
 
     push(samples) {
       if (!this.accepting || !samples || !samples.length) return;
       this.lastFrameAt = performance.now();
+      let p = 0;
+      for (let i = 0; i < samples.length; i += 8) { const a = samples[i] < 0 ? -samples[i] : samples[i]; if (a > p) p = a; }
+      this.level = Math.max(p, this.level * 0.8);
       this.chunks.push(samples);
       this.frames += samples.length;
       if (this.frames >= this.chunkSeconds * this.ctx.sampleRate) this.rotate();
@@ -752,10 +803,9 @@
       const rate = this.ctx ? this.ctx.sampleRate : 48000;
       this.chunks = []; this.frames = 0;
       if (frames < rate * 1.0) return false;      // skip tails shorter than about 1 s
-      const blob = encodeSegment(chunks, frames, rate);
-      if (!blob) return false;
-      if (this.onSegmentReady) this.onSegmentReady(blob);
-      return true;
+      const seg = encodeSegment(chunks, frames, rate);
+      if (this.onSegmentReady) this.onSegmentReady(seg);
+      return !!seg.blob;
     },
 
     /** Finish the current segment now, e.g. for "Summarise now". */
@@ -771,6 +821,7 @@
       try { if (this.stream) this.stream.getTracks().forEach((t) => t.stop()); } catch (e) {}
       try { if (this.ctx && this.ctx.state !== 'closed') this.ctx.close().catch(() => {}); } catch (e) {}
       this.node = this.source = this.sink = this.stream = this.ctx = null;
+      this.level = 0;
     },
 
     /** Reopen the microphone after an interruption. Must be entered from a tap on iOS. */
@@ -813,6 +864,8 @@
   let segmentQueue = Promise.resolve();   // segments are transcribed one at a time, in order
   let listVersion = 0;
   let noticeTimer = null;
+  // What happened to the most recent audio chunk, shown under Settings > Diagnostics.
+  const diag = { last: null, lastBlob: null, emptyStreak: 0 };
 
   function setNotice(text, ms) {
     clearTimeout(noticeTimer);
@@ -883,8 +936,10 @@
     try {
       await listener.start(settings.chunkSeconds);
       state.isListening = true;
-      state.needsResume = false;
-      state.status = 'Listening…';
+      // If the browser did not let the audio run without another tap, ask for one.
+      state.needsResume = !listener.ctx || listener.ctx.state !== 'running';
+      state.status = listeningStatus();
+      diag.emptyStreak = 0;
       lastSummaryDate = Date.now();
     } catch (e) {
       state.errorMessage = micErrorMessage(e);
@@ -917,6 +972,7 @@
     transcriptLenAtLastSummary = 0;
     lastSummaryDate = Date.now();
     state.errorMessage = null;
+    diag.last = null; diag.lastBlob = null; diag.emptyStreak = 0;
     listVersion++;
     render();
   }
@@ -925,12 +981,22 @@
     return state.summaries.length > 0 || state.segments.length > 0;
   }
 
-  async function handleSegment(blob) {
+  async function handleSegment(seg) {
+    const blob = seg.blob;
+    const info = { seconds: seg.seconds, level: seg.level, boost: seg.boost, result: 'Transcribing…' };
+    diag.last = info;
+    diag.lastBlob = blob;
+    render();
     try {
       const result = settings.provider === 'azure'
         ? await azureTranscribe(blob, settings.azureKey, settings.azureEndpoint, settings.languageHint)
         : await whisperTranscribe(blob, settings.apiKey, settings.languageHint);
       state.errorMessage = null;   // recovered: clear any stale error
+      const words = result.text ? result.text.split(/\s+/).filter(Boolean).length : 0;
+      info.result = words
+        ? words + (words === 1 ? ' word' : ' words') + ' recognised' + (result.language ? ' (' + result.language + ')' : '')
+        : 'No speech recognised';
+      diag.emptyStreak = words ? 0 : diag.emptyStreak + 1;
       if (result.text) {
         state.segments.push({ date: new Date(), text: result.text, language: result.language });
         if (state.segments.length > MAX_STORED_SEGMENTS) {
@@ -941,6 +1007,7 @@
       }
     } catch (e) {
       state.errorMessage = e && e.message ? e.message : String(e);
+      info.result = 'Error: ' + state.errorMessage;
     }
     render();
 
@@ -953,8 +1020,13 @@
     }
   }
 
-  listener.onSegmentReady = (blob) => {
-    segmentQueue = segmentQueue.then(() => handleSegment(blob)).catch(() => {});
+  listener.onSegmentReady = (seg) => {
+    if (!seg.blob) {
+      diag.last = { seconds: seg.seconds, level: seg.level, boost: 1, result: 'Not sent: the chunk was silent' };
+      diag.lastBlob = null;
+      return render();
+    }
+    segmentQueue = segmentQueue.then(() => handleSegment(seg)).catch(() => {});
   };
 
   /** Triggered by the "Summarise now" button. */
@@ -1011,14 +1083,15 @@
     recovering = true;
     try {
       requestWakeLock();
-      if (fromTap) {
+      const alive = () => listener.healthy() && performance.now() - listener.lastFrameAt < 1000;
+      await listener.wake();        // inside a tap this is allowed to restart the audio
+      await sleep(600);
+      if (fromTap && !alive()) {
         await listener.reopen();
-      } else if (listener.ctx && listener.ctx.state !== 'running' && listener.ctx.state !== 'closed') {
-        try { await listener.ctx.resume(); } catch (e) { /* needs a tap */ }
+        await listener.wake();
+        await sleep(600);
       }
-      await sleep(400);
-      const stalled = performance.now() - listener.lastFrameAt > 6000;
-      state.needsResume = !listener.healthy() || stalled;
+      state.needsResume = !alive();
       if (fromTap && state.needsResume) state.errorMessage = 'The microphone could not be reopened. Tap Stop, then Start listening.';
     } catch (e) {
       state.needsResume = true;
@@ -1124,10 +1197,14 @@
     $('btnClear').disabled = !hasContent();
 
     $('resumeBar').hidden = !(state.isListening && state.needsResume);
+    $('meter').hidden = !state.isListening;
 
     let notice = state.notice;
     if (!notice && state.isListening && !state.needsResume && !wakeLock) {
       notice = 'This browser is not keeping the screen on. If the screen locks, listening stops. Set Auto-Lock to Never in the iPhone settings (Display & Brightness) while you use this.';
+    }
+    if (!notice && state.isListening && !state.needsResume && diag.emptyStreak >= 3) {
+      notice = 'Nothing was recognised in the last ' + diag.emptyStreak + ' chunks. The green bar should move clearly when people speak. If it barely moves, put the phone closer.';
     }
     if (!notice && !storageWorks) {
       notice = 'This browser is not saving the settings (private browsing?). You will need to enter the keys again next time.';
@@ -1139,6 +1216,37 @@
     $('error').textContent = state.errorMessage || '';
 
     renderLists();
+    if (!$('settingsOverlay').hidden) renderDiagnostics();
+  }
+
+  // ----- Level bar and diagnostics -----
+  const toDb = (v) => Math.round(20 * Math.log10(Math.max(v, 1e-6)));
+
+  setInterval(() => {
+    if (!state.isListening) return;
+    const pct = Math.max(0, Math.min(1, (toDb(listener.level) + 60) / 60));
+    $('meterFill').style.width = Math.round(pct * 100) + '%';
+  }, 150);
+
+  function renderDiagnostics() {
+    $('diagMic').textContent = listener.info && state.isListening
+      ? 'Microphone: ' + Math.round(listener.info.sampleRate) + ' Hz, ' + listener.info.path
+      : 'Microphone: not running';
+    const last = diag.last;
+    $('diagChunk').textContent = last
+      ? 'Last chunk: ' + Math.round(last.seconds) + ' s, level ' + toDb(last.level) + ' dB, boost ×' + last.boost.toFixed(1) + '. ' + last.result
+      : 'Last chunk: none yet';
+    $('btnPlayLast').disabled = !diag.lastBlob;
+  }
+
+  function playLastChunk() {
+    if (!diag.lastBlob) return;
+    const url = URL.createObjectURL(diag.lastBlob);
+    const audio = new Audio(url);
+    const done = () => URL.revokeObjectURL(url);
+    audio.addEventListener('ended', done);
+    audio.addEventListener('error', done);
+    audio.play().catch(done);
   }
 
   // ----- Settings sheet -----
@@ -1183,6 +1291,7 @@
     $('versionLabel').textContent = APP_VERSION + ' (' + APP_BUILD + ')';
     renderSettings();
     $('settingsOverlay').hidden = false;
+    renderDiagnostics();
   }
   function closeSettings() {
     $('settingsOverlay').hidden = true;
@@ -1201,6 +1310,7 @@
     $('btnResume').addEventListener('click', () => recover(true));
     $('btnSettings').addEventListener('click', openSettings);
     $('btnSettingsDone').addEventListener('click', closeSettings);
+    $('btnPlayLast').addEventListener('click', playLastChunk);
 
     $('btnClear').addEventListener('click', () => { $('clearOverlay').hidden = false; });
     $('btnClearCancel').addEventListener('click', () => { $('clearOverlay').hidden = true; });
